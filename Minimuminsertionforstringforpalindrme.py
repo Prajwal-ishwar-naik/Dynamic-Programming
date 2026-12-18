@@ -1,32 +1,39 @@
+# Define the solution class for the minimum-insertions problem.
 class Solution:
+    # Return the fewest characters needed to make s a palindrome.
     def minInsertions(self, s: str) -> int:
-        # Each memo entry stores the answer for one substring of s.
-        memo: dict[tuple[int, int], int] = {}
-        return self._solve(0, len(s) - 1, s, memo)
+        # Store answers for substrings so we do not solve the same range twice.
+        memo={}
+        # Start with the full string, from its first character to its last.
+        return self.Solve(0,len(s)-1,s,memo)
+    # Find the minimum insertions needed for the substring from index1 to index2.
+    def Solve(self,index1:int,index2:int,s:str,memo:dict):
+        # Reuse the saved answer if this exact substring was already handled.
+        if (index1,index2) in memo:
+            # Return the cached minimum for this pair of boundaries.
+            return memo[(index1,index2)]
 
-    def _solve(
-        self, left: int, right: int, s: str, memo: dict[tuple[int, int], int]
-    ) -> int:
-        # An empty substring or one character is already a palindrome.
-        if left >= right:
+        # One character or no characters is already a palindrome.
+        if index1==index2 or index1>index2:
+            # No insertion is needed for this base case.
             return 0
-
-        state = (left, right)
-        if state in memo:
-            return memo[state]
-
-        if s[left] == s[right]:
-            # Matching ends can stay; only the substring between them remains.
-            memo[state] = self._solve(left + 1, right - 1, s, memo)
-        else:
-            # The ends differ, so mirror either end with one new character.
-            memo[state] = 1 + min(
-                self._solve(left + 1, right, s, memo),
-                self._solve(left, right - 1, s, memo),
-            )
-
-        return memo[state]
-
-
-s = Solution()
+        # Matching end characters can stay, so solve only the inner substring.
+        if s[index1]==s[index2]:
+            # Move both boundaries inward and keep the result.
+            ans= self.Solve(index1+1,index2-1,s,memo)
+            # Cache the answer for the current substring.
+            memo[(index1,index2)]=ans
+            # Return the minimum insertions for this substring.
+            return memo[(index1,index2)]
+        # Different ends require mirroring one of them with an insertion.
+        elif s[index1]!=s[index2]:
+            # Try inserting a copy of either end and choose the cheaper option.
+            ans1= 1+min(self.Solve(index1+1,index2,s,memo),self.Solve(index1,index2-1,s,memo))
+            # Cache the best result for the current substring.
+            memo[(index1,index2)]=ans1
+            # Return the minimum insertions found for this substring.
+            return memo[(index1,index2)]
+# Create an instance so the example below can call the solution method.
+s=Solution()
+# Print the answer for this sample string.
 print(s.minInsertions("tldjbqjdogipebqsohdypcxjqkrqltpgviqtqz"))
