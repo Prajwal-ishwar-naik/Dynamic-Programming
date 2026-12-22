@@ -1,3 +1,14 @@
+"""
+SHORTEST COMMON SUPERSEQUENCE - LOGIC TO REMEMBER
+
+- Matching characters: add the character once and move both pointers.
+- Different characters: take the shorter result after either
+  moving index1 (word1) or moving index2 (word2).
+- Memoize (index1, index2): each repeated suffix state is solved once.
+- Base case: append all remaining characters from the word that is not finished.
+"""
+
+
 class Solution:
     def shortestCommonSupersequence(self, str1: str, str2: str) -> str:
         
