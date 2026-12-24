@@ -11,7 +11,6 @@ SHORTEST COMMON SUPERSEQUENCE LENGTH - LOGIC TO REMEMBER
 - Memoize (index1, index2): the result for a repeated state is reused.
 """
 
-
 class Solution:
     def shortestSupersequence(self, s1: str, s2: str) -> int:
         # code here

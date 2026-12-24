@@ -1,3 +1,13 @@
+"""
+DECODE WAYS - LOGIC TO REMEMBER
+
+- Early exit: if s starts with "0", it cannot be decoded, return 0.
+- Base case: reaching index == len(s) means we found 1 valid way to decode the whole string.
+- From index, try every slice word = s[index:i+1]:
+  - If word starts with "0", skip it (no leading zeros allowed).
+  - If int(word) <= 26, recursively decode from i + 1 and add to ans.
+- Memoize by index in freq so each suffix is counted once.
+"""
 class Solution:
     
     def numDecodings(self, s: str) -> int:

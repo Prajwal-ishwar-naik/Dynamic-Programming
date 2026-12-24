@@ -1,3 +1,10 @@
+"""
+UNIQUE PATHS - LOGIC TO REMEMBER
+
+- Start at (0, 0) and move only down (row + 1, col) or right (row, col + 1).
+- Base case: once you reach the last row (row == m - 1) or last column (col == n - 1), there is only 1 straight path left to the corner, so return 1.
+- Otherwise, total paths = paths(down) + paths(right), memoized by (row, col).
+"""
 class Solution:
     def uniquepaths(self,m:int,n:int)->int:
         memo={}

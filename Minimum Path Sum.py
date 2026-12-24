@@ -1,3 +1,11 @@
+"""
+MINIMUM PATH SUM - LOGIC TO REMEMBER
+
+- Start at (0, 0) and move only down (row + 1, col) or right (row, col + 1) to reach (m - 1, n - 1).
+- Out of bounds (row == m or col == n) returns +inf so invalid paths are never chosen.
+- Base case: reaching (m - 1, n - 1) returns grid[row][col].
+- At every other cell, add grid[row][col] to min(down, right) and memoize (row, col).
+"""
 # class Solution:
 #     def minPathSum(self,grid:list[list[int]])->int:
 #         memo={}

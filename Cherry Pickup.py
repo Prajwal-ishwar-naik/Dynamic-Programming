@@ -1,3 +1,12 @@
+"""
+CHERRY PICKUP - LOGIC TO REMEMBER
+
+- Instead of going (0,0) -> (n-1,n-1) and coming back, imagine two people starting at (0,0) and walking to (n-1,n-1) at the same time (only moving right or down).
+- If either person goes out of bounds or hits a thorn (-1), return -inf so that path is discarded.
+- When both reach (n-1, n-1), return that cell's cherry value.
+- Pick grid[r1][c1], and only add grid[r2][c2] if they are on different cells (avoid double-counting).
+- Try all 4 move combinations (down-right, down-down, right-right, right-down), take the max, and memoize (r1, c1, r2, c2).
+"""
 '''You are given an n x n grid representing a field of cherries, each cell is one of three possible integers.
 
 0 means the cell is empty, so you can pass through,

@@ -1,3 +1,12 @@
+"""
+DELETE OPERATION FOR TWO STRINGS - LOGIC TO REMEMBER
+
+- Two pointers (index1, index2) starting at (0, 0).
+- Base case: if one word finishes, we must delete all remaining characters in the other word.
+- If characters match: no deletion needed, move both pointers forward.
+- If characters don't match: delete 1 char from either word1 (index1 + 1) or word2 (index2 + 1), add 1, and take the minimum.
+- Memoize (index1, index2) to reuse already solved subproblems.
+"""
 class Solution:
     def minDistance(self, word1: str, word2: str) -> int:
         memo={}

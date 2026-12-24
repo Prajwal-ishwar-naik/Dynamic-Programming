@@ -1,3 +1,11 @@
+"""
+UNIQUE PATHS WITH OBSTACLES - LOGIC TO REMEMBER
+
+- Early exit: if the destination cell Grid[m-1][n-1] == 1 is blocked, return 0.
+- From (row, col), you can only move down (row + 1, col) or right (row, col + 1).
+- Base cases: out of bounds or hitting an obstacle (Grid[row][col] == 1) returns 0; reaching (m - 1, n - 1) returns 1.
+- Total paths from (row, col) = paths(down) + paths(right), memoized by (row, col).
+"""
 class Solution:
     def uniquePathsWithObstacles(self,Grid: list[list[int]])->int:
         m=len(Grid)

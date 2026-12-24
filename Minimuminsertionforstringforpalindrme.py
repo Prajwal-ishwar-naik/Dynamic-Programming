@@ -1,3 +1,12 @@
+"""
+MINIMUM INSERTIONS TO MAKE STRING PALINDROME - LOGIC TO REMEMBER
+
+- Two pointers (index1 from start, index2 from end) moving inward.
+- Base case: index1 >= index2 means 0 or 1 char left, which is already a palindrome (0 insertions).
+- If s[index1] == s[index2]: ends already match, so no insertion needed here—just move both inward.
+- If they don't match: insert 1 char to mirror either end, then take 1 + min(skip left, skip right).
+- Memoize (index1, index2) to reuse results for repeated substrings.
+"""
 # Define the solution class for the minimum-insertions problem.
 class Solution:
     # Return the fewest characters needed to make s a palindrome.

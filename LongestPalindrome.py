@@ -1,3 +1,12 @@
+"""
+LONGEST PALINDROMIC SUBSEQUENCE - LOGIC TO REMEMBER
+
+- Two pointers (index1 from start, index2 from end) moving inward.
+- Base cases: index1 == index2 is 1 char (length 1); index1 > index2 is empty (length 0).
+- If s[index1] == s[index2]: both ends match, so add 2 and move both inward (index1 + 1, index2 - 1).
+- If they don't match: skip either the left char or the right char and take the max.
+- Memoize (index1, index2) to avoid recomputing the same substring range.
+"""
 class Solution:
     def LongestPalindrome(self,s:str):
         memo={}

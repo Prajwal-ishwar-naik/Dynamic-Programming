@@ -1,3 +1,12 @@
+"""
+DUNGEON GAME - LOGIC TO REMEMBER
+
+- Bottom-up DP working backwards from the princess cell (row-1, col-1) to (0, 0), updating the grid in-place.
+- At the princess cell: need at least 1 HP if it's positive, or abs(val) + 1 if it's <= 0.
+- Fill the last column (can only go down) and last row (can only go right) backwards: health needed = max(1, next_needed - current_cell).
+- For every other cell (i, j): pick the easier next path min(down, right), subtract dungeon[i][j], and clamp to at least 1 (since HP can never be <= 0).
+- Answer is at dungeon[0][0].
+"""
 class Solution:
     def DungeonGame(self,dungeon:list[list[int]])->int:
         row=len(dungeon)

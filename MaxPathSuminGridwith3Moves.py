@@ -1,3 +1,11 @@
+"""
+MAX PATH SUM IN GRID WITH 3 MOVES - LOGIC TO REMEMBER
+
+- Can start from any column in row 0, so loop over all columns j in row 0 and track the max sum.
+- Out of bounds returns -inf so invalid cells are never picked; reaching the last row (row == m - 1) returns mat[row][col].
+- From (row, col), try all 3 downward moves: down-left (row+1, col-1), straight down (row+1, col), and down-right (row+1, col+1).
+- Add current cell value to the max of the 3 moves and memoize (row, col).
+"""
 class Solution:
     def MaxPathSum(self,mat:list[list[int]])->int:
         m=len(mat)

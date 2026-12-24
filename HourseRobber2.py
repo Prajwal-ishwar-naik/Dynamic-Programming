@@ -1,3 +1,12 @@
+"""
+HOUSE ROBBER II - LOGIC TO REMEMBER
+
+- Houses are in a circle, so the first and last house are neighbors and cannot both be robbed.
+- Split into two linear House Robber problems and take the max:
+  1. Skip the first house: solve on Houses[1:].
+  2. Skip the last house: solve on Houses[:-1].
+- Inside Solve, at each index pick max of robbing (Houses[index] + Solve(index + 2)) or skipping (Solve(index + 1)), memoized by index.
+"""
 class Solution:
     def rob(self,Houses:list[int])->int:
         

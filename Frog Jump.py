@@ -1,3 +1,12 @@
+"""
+FROG JUMP - LOGIC TO REMEMBER
+
+- First jump from stone 0 must be 1 unit, so if stones[1] > 1, return False right away.
+- Map each stone position to its index in memo for O(1) check, and also cache (current, k) states there.
+- If current reaches the last stone index, return True; if current isn't a stone, return False.
+- From current stone with last jump k, try next jumps k + 1, k, and k - 1 (only if k - 1 > 0 so we don't jump backward or stay put).
+- Return True if any jump sequence reaches the last stone.
+"""
 class Solution:
     def FrogJump(self,stones:list[int]):
         if stones[1]>1:

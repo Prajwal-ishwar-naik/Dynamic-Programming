@@ -1,3 +1,11 @@
+"""
+MINIMUM FALLING PATH SUM - LOGIC TO REMEMBER
+
+- Can start from any column in row 0, so try every column j in row 0 and take the overall minimum.
+- Out of bounds returns +inf so it gets ignored by min; reaching the last row (row == m - 1) returns mat[row][col].
+- From (row, col), try all 3 downward moves: down-left (row+1, col-1), straight down (row+1, col), and down-right (row+1, col+1).
+- Add current cell value to the min of the 3 moves and memoize (row, col).
+"""
 class Solution:
     def minFallingPathSum(self,matrix:list[list[int]])->int:
         m=len(matrix)

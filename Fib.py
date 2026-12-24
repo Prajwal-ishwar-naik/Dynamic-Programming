@@ -1,3 +1,12 @@
+"""
+FIBONACCI - LOGIC TO REMEMBER
+
+- 4 approaches practiced in this file:
+  1. Plain Recursion: fib(n-1) + fib(n-2) with base cases 0 and 1.
+  2. Top-Down Memoization: same recursion, but save each computed result in a memo dict.
+  3. Tabulation / Array DP: fill a result array from 2 to num using cached values.
+  4. Space Optimization: only track prev1 and prev2 in a loop for O(1) space.
+"""
 '''Recursion is a method of solving a problem where the solution depends on solutions to smaller instances of the same problem. In programming, recursion is often implemented by having a function call itself. The Fibonacci sequence is a classic example of recursion, where each number in the sequence is the sum of the two preceding ones.'''
 
 '''Space complexity is o(n)(stack call) and time complexity is o(2^n)'''

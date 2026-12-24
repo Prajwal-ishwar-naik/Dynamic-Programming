@@ -1,3 +1,13 @@
+"""
+HOUSE ROBBER - LOGIC TO REMEMBER
+
+- Walk through houses with index starting from 0.
+- Base case: once index goes past the last house, no money left to rob, return 0.
+- At each house, we have 2 choices:
+  1. Rob it: take nums[index] and jump to index + 2 (skip the neighbor).
+  2. Skip it: take 0 and move to index + 1.
+- Pick the max of both choices and memoize by index.
+"""
 class Solution:
     def Robbing(self,nums:list[int])->int:
         memo={}
