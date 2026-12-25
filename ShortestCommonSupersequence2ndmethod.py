@@ -15,6 +15,18 @@ Once one string is used up, we add the rest of the other string. if i>0 we adds 
 We built the answer backward, so we reverse it before returning.
 '''
 
+'''Here we took column as str2 and row as str1 thats on our widh we can even take row as str2 and column as str1'''
+
+
+
+'''       0("")  1('c')  2('a')  3('b')
+0("")  :    0      0       0       0
+1('a') :    0      0       1       1
+2('b') :    0      0       1       2
+3('a') :    0      0       1       2
+4('c') :    0      1       1       2
+'''
+
 class Solution:
     def shortestCommonSupersequence(self, str1: str, str2: str) -> str:
         memo = [[0 for _ in range(len(str2) + 1)] for _ in range(len(str1) + 1)]
@@ -25,7 +37,7 @@ class Solution:
                     memo[ind1][ind2] = 1 + memo[ind1 - 1][ind2 - 1]
                 else:
                     memo[ind1][ind2] = max(memo[ind1 - 1][ind2], memo[ind1][ind2 - 1])
-
+        return memo
         m,n=len(str1),len(str2)
         i,j=m,n
         ans=""

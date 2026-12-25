@@ -23,6 +23,16 @@ how the loops work:
 - final answer ends up at the bottom right corner memo[len(text1)][len(text2)]
 '''
 
+'''       0("")  1('c')  2('a')  3('b')
+0("")  :    0      0       0       0
+1('a') :    0      0       1       1
+2('b') :    0      0       1       2
+3('a') :    0      0       1       2
+4('c') :    0      1       1       2
+
+see 1 indexing matrix it is iwl take it as index1-1,index2-1 coz trvaersing nature doesnt change
+'''
+
 class Solution:
     def longestCommonSubsequence(self, text1: str, text2: str) -> int:
         memo = [[0 for _ in range(len(text2) + 1)] for _ in range(len(text1) + 1)]
@@ -33,7 +43,7 @@ class Solution:
                     memo[ind1][ind2] = 1 + memo[ind1 - 1][ind2 - 1]
                 else:
                     memo[ind1][ind2] = max(memo[ind1 - 1][ind2], memo[ind1][ind2 - 1])
-
+        return memo
         return memo[len(text1)][len(text2)]
 
 s=Solution()
