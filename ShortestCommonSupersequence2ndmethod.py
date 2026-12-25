@@ -37,7 +37,8 @@ class Solution:
                     memo[ind1][ind2] = 1 + memo[ind1 - 1][ind2 - 1]
                 else:
                     memo[ind1][ind2] = max(memo[ind1 - 1][ind2], memo[ind1][ind2 - 1])
-        
+        return memo
+        #this much method same as lcs only
         m,n=len(str1),len(str2)
         i,j=m,n
         ans=""
