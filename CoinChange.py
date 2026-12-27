@@ -30,12 +30,12 @@ In Solve:
    so return 0.
 2. If (index, Sum) is already in memo, return the saved answer. We have
    already solved this exact situation, so there is no need to repeat it.
-3. If Sum > amount, this path went past the target. Or, if index is at the
+3. If Sum > amount, this path went beyond the target. Or, if index is at the
    end of coins, there are no coin choices left. Either way, this path cannot
    make the amount, so return infinity as an impossible-answer marker.
 4. Take branch: use coins[index], count that coin as 1, and solve again with
-   the same index and a larger Sum. The same index allows unlimited reuse.
-5. Skip branch: ignore coins[index] and solve with index + 1 and the same Sum.
+   the same index . The same index allows unlimited reuse.
+5. Skip branch: ignore coins[index] and solve with index + 1 and the same Sum..any how we are leaving the coins[index] thats why here its not 1+self.fucntion() its just self.fucntion(index+1,,,,,)
    This moves on so the skipped coin cannot be chosen later.
 6. Save and return the smaller result from the take and skip branches. This
    compares both possibilities and keeps the one using fewer coins.
@@ -59,13 +59,10 @@ class Solution:
             return float("inf")
 
         
-        take=1+self.Solve(index,coins,amount,Sum+coins[index],memo)# here i am taking value thats why count increased to 1
-        skip=0+self.Solve(index+1,coins,amount,Sum,memo)#here i am leaving the value how come 1+ it should be 1+ at skip it should 0+ because we not taking anything
+        take=1+self.Solve(index,coins,amount,Sum+coins[index],memo)# here i am taking this value thats why  i have to increase the count to 1 because the question askekd for count of how many coins which is minimum required to get that amount
+        skip=0+self.Solve(index+1,coins,amount,Sum,memo)#here i am leaving this value how come 1+??? it should not be 1+ because i am not taking this coin anymore  i am just skiping i dont want this current coin sooo at skip it should 0+self.fucntion(index+1) because we not taking anything
         memo[(index,Sum)]= min(take,skip)
         return memo[(index,Sum)]
-        
-
-
         
 s=Solution()
 print(s.coinChange(coins = [1,2,5], amount = 11))
