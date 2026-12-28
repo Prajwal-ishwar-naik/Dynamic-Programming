@@ -65,3 +65,4 @@ class Solution:
         return memo[n]
 s=Solution()
 print(s.numSquares(12))
+print(math.sqrt(11))
