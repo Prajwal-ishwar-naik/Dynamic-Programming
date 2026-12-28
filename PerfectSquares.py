@@ -76,4 +76,4 @@ class Solution:
         memo[(index,make_square)]= ans1
         return memo[(index,make_square)]
 s=Solution()
-print(s.numSquares(n=2))
+print(s.numSquares(6255))
