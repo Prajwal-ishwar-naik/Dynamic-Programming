@@ -59,16 +59,18 @@ class Solution:
         if n<4:
             return n
         memo={}
-        number=math.sqrt(n)
-        if number*number==n:
-            return 1
         return self.Solve(1,n,0,memo)
     def Solve(self,index:int,n:int,make_square:int,memo:dict):
         if make_square==n:
             return 0
         if (index,make_square) in memo:
             return memo[(index,make_square)]
-        if make_square>n or index==n:
+        # if our running sum (make_square) is already bigger than n (like 40 when n is 36),
+        # we already passed n, and adding more positive numbers will only make the sum bigger, never smaller
+        # also, if n = 36, the biggest useful number is 6 (since 6*6 = 36).
+        # trying index 7 gives 49, which is already too big, and anything after 7 is even bigger.
+        
+        if make_square>n or math.sqrt(n)<index:
             return float("inf")
         take=1+self.Solve(index,n,make_square+(index*index),memo)
         skip=self.Solve(index+1,n,make_square,memo)
