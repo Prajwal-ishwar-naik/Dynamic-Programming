@@ -32,7 +32,6 @@ class Solution:
         else:
             ans2= first_match and self.Solve(index1+1,index2+1,word1,word2,memo)
 
-        
             memo[(index1,index2)]=ans2
             return memo[(index1,index2)]
         
