@@ -18,8 +18,8 @@ What each condition and choice is doing
 ---------------------------------------
 In change:
 1. Start with the first coin and a total of zero.
-2. If Solve returns infinity, turn that into 0 ways. Otherwise, return the
-   number of ways Solve found.
+2. Return the number of ways Solve found. A path that cannot make the amount
+   returns 0, and the total is the sum of all the successful paths.
 
 In Solve:
 1. If Sum == amount, we have made one complete combination. Return 1 to count
