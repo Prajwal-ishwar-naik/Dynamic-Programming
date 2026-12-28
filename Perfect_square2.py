@@ -1,53 +1,64 @@
 """
-Perfect Squares: the fewest square numbers that add up to n
------------------------------------------------------------
-The goal is to make the number n using perfect squares, while using as few
-of them as possible. We can reuse a square as many times as we need.
+Perfect Squares: make n using the fewest squares
+------------------------------------------------
+We need to make n by adding perfect squares, and we want to use as few as
+possible. We can use the same square more than once.
 
-The way I think about it is: look at the amount still left, try every square
-that fits into it, and ask, "If I use this square, what is the best way to
-make the rest?" Then keep the choice that uses the fewest squares overall.
+Here is the whole idea: look at the amount still left. Try each square that
+fits, pretend we picked it, and ask the same question about the amount left
+after picking it. Keep whichever choice uses the fewest squares.
+
+For example, start with n = 12. The loop goes up to 3, because 3*3 = 9 fits
+but 4*4 = 16 is already bigger than 12. So it tries these three first choices:
+
+1. i = 1: pick 1. There are 11 left. Solve(11) needs 3 more squares
+   (9 + 1 + 1), so this choice uses 1 + 3 = 4 squares altogether.
+2. i = 2: pick 4. There are 8 left. Solve(8) needs 2 more squares
+   (4 + 4), so this choice uses 1 + 2 = 3 squares altogether.
+3. i = 3: pick 9. There are 3 left. Solve(3) needs 3 more squares
+   (1 + 1 + 1), so this choice uses 1 + 3 = 4 squares altogether.
+
+Now the code compares 4, 3, and 4. The smallest is 3, so it chooses
+12 = 4 + 4 + 4. This is the decision the loop is making: try each possible
+first square, then keep the choice with the fewest squares in total.
 
 What Solve(n) means
 -------------------
-Solve(n) means: "What is the smallest number of perfect squares needed to
-make this remaining amount n?"
+Solve(n) answers one question: "What is the fewest squares needed to make
+this amount n?" When we pick a square, we call Solve again for what remains.
+What each part of Solve does
+----------------------------
+- `if n == 0: return 0`
+  We reached 0, which means we built the target number completely. We don't need any more squares, so we stop here and return 0.
 
-Walk through the code
----------------------
-In numSquares:
-- Start by asking Solve for the whole amount, with an empty memo dictionary.
+- `if n in memo: return memo[n]`
+  We have already solved this exact remaining number before. Instead of doing the work all over again, just return the saved answer from our notebook (`memo`).
 
-In Solve:
-1. If n == 0, the amount is already made. We need 0 more squares, so return 0.
-   This is the stopping point for every recursive path.
-2. If n is already in memo, return the answer we saved earlier. The same
-   remaining amount can be reached in different ways, so memo saves us from
-   solving it over and over.
-3. Set mini to infinity. This is just a starting value bigger than any real
-   answer, so the first valid choice can replace it.
-4. The loop tries i = 1, 2, 3, ... up to sqrt(n). For each i, i*i is a square
-   that fits into the remaining amount. We stop at sqrt(n) because the next
-   square would be bigger than n and would leave a negative remainder.
-5. Try using i*i once. That costs 1 square, so add 1 to Solve(n - i*i), which
-   finds the fewest squares needed for what is left.
-6. Keep the smaller answer in mini. Each loop choice is a different first
-   square; taking the minimum finds the best combination among them.
-7. Save the best answer for this n in memo, then return it.
+- `mini = float("inf")`
+  We want to find the smallest count of squares, so we start our "best record" at infinity. That way, the very first valid answer we find will automatically become our new best.
 
-Example: n = 12
----------------
-The loop can try 1, 4, or 9 first. If we choose 4, the remaining amount is 8.
-The best way to make 8 is 4 + 4, so altogether we use 4 + 4 + 4: three
-squares. The code checks the other first-square choices too and returns the
-smallest total.
+- `for i in range(1, int(math.sqrt(n)) + 1):`
+  We test every square (`i * i`) that is small enough to fit inside `n`. We stop at `sqrt(n)` because any number after that gives a square bigger than `n` (for example, if `n = 12`, we test `1`, `4`, and `9`, and stop before `16`).
 
-Memory hook: "Try every square that fits; one for the square I take, plus
-the best answer for what's left; keep the minimum and remember it."
+- `ans = 1 + self.Solve(n - i*i, memo)`
+  We pick one square (`1`), subtract it from our target (`n - i*i`), and ask recursion to find the fewest squares needed for the leftover amount. For `n = 12`, picking `4` looks like: `1 + Solve(8)` → `1 + 2 = 3` squares total.
+
+- `mini = min(mini, ans)`
+  Compare the result of the square we just tried against our best record so far, and keep whichever is smaller. (For `n = 12`, `mini` starts at `inf`, drops to `4` when trying `1`, drops to `3` when trying `4`, and stays `3` when trying `9`).
+
+- `memo[n] = mini; return mini`
+  Once the loop finishes testing all possible squares, `mini` is guaranteed to be the best answer for `n`. Save it in `memo` so we never have to recalculate it, then return it.
+
+
+The same square can be picked again because every recursive call starts its
+own loop from 1. We are not moving past a square; we are simply asking how to
+make the new, smaller leftover amount.
+
+Memory hook: "Try every square that fits. Count 1 for the square I pick, add
+the best way to make what's left, and keep the smallest total."
 
 This explanation assumes n is a non-negative integer.
 """
-
 import math
 class Solution:
     def numSquares(self, n: int) -> int:
@@ -65,4 +76,4 @@ class Solution:
         return memo[n]
 s=Solution()
 print(s.numSquares(12))
-print(math.sqrt(11))
+print(math.sqrt(10))
