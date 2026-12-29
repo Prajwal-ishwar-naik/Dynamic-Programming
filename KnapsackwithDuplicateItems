@@ -1,0 +1,74 @@
+'''
+Unbounded Knapsack - items can be picked again and again
+
+Think of this problem like filling a bag that can hold a fixed number of weight units.
+At every position, look at one item and ask: "Is this item useful enough for my bag?"
+
+Each item has:
+- val[index]: the value or profit we get by using the item
+- wt[index]: how much bag capacity it consumes
+- capacity: the maximum weight the bag can carry
+- Sum: the weight used so far
+
+At one item, there are exactly two choices:
+
+1. Take the item
+   Add its value to the answer and add its weight to Sum.
+   Keep the same index, because in the unbounded knapsack problem an item can
+   be used again.
+
+2. Skip the item
+   Do not change the value or Sum.
+   Move to index + 1 so this item is never considered again.
+
+The function picks whichever choice gives the larger total value:
+
+    max(take current item, skip current item)
+
+When Sum becomes exactly equal to the capacity, the bag is completely full, so
+there is no remaining capacity and no extra value can be collected. The function
+returns 0.
+
+If the function reaches the end of the list, there are no more items left, so it
+also returns 0. In simple words, `index == len(val)` means: "We reached after
+the last item, so there is no item to use now."
+
+This is the reason for writing:
+
+    if Sum == capacity or index == len(val):
+        return 0
+
+The two parts mean:
+
+1. `Sum == capacity` - the bag is full, so the journey is finished.
+2. `index == len(val)` - all items are finished, so the journey is finished.
+
+If Sum goes above the capacity, that choice is invalid. It returns negative
+infinity so it can never beat a valid choice.
+
+Memoisation stores the answer for each (index, Sum) pair. The same state can
+appear while trying different combinations, and memo prevents solving it again.
+
+Easy memory trick:
+"Take - stay at this index and use it again. Skip - move forward and never come
+back. Choose the option that gives the bigger value."
+'''
+
+class Solution:
+    def knapSack(self, val, wt, capacity):
+        return self.Solve(0, val, wt, capacity,0, memo={})
+    def Solve(self,index:int,val:list[int],wt:list[int],capacity:int,Sum:int,memo:dict):
+        if Sum==capacity or index==len(val):
+            return 0
+        if (index,Sum) in memo:
+            return memo[(index,Sum)]
+        if Sum>capacity :
+            return float("-inf")
+        
+        memo[(index,Sum)]=max(val[index]+self.Solve(index,val, wt, capacity,Sum+wt[index], memo),
+        self.Solve(index+1,val, wt, capacity,Sum, memo))
+        
+        return memo[(index,Sum)]
+s=Solution()
+
+print(s.knapSack( val=  [3, 1, 3], wt =[7, 3, 3], capacity = 4))      
