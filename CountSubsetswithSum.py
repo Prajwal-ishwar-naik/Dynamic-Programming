@@ -42,35 +42,30 @@ numbers means failure. Double once for every zero when the target is 0."
 '''
 
 class Solution:
-	def perfectSum(self, arr: list[int], target: int) -> int:
-		if target==0:
-			ans= self.SolveCount(sorted(arr),0)
-			if ans==0 :
-			    return 1
+    def perfectSum(self, arr: list[int], target: int) -> int:
+        dp = [[-1 for _ in range(target + 1)] for _ in range(len(arr))]
+        return self.Solve(len(arr) - 1, arr, target, dp)
 
+    def Solve(self, index: int, arr: list[int], target: int, dp: list[list[int]]) -> int:
+        if target < 0:
+            return 0
+        if index == 0:
+            if target == 0 and arr[0] == 0:
+                return 2
+            if target == 0 or arr[0] == target:
+                return 1
+            return 0
+        if dp[index][target] != -1:
+            return dp[index][target]
+        take = 0
+        if arr[index] <= target:
+            take = self.Solve(index - 1, arr, target - arr[index], dp)
+        skip = self.Solve(index - 1, arr, target, dp)
 
-			return 2**ans
-			    
-		return self.Solve(0,sorted(arr),target,memo={})
-	def Solve(self,index:int,arr:list[int],target:int,memo:dict):
-		if target==0:
-			return 1
-		if (index,target) in memo:
-			return memo[(index,target)]
-		if target<0 or index==len(arr):
-			return 0
-		take=self.Solve(index+1,arr,target-arr[index],memo)
-		skip=self.Solve(index+1,arr,target,memo)
-		memo[(index,target)]= take+skip
-		return memo[(index,target)]
-	def SolveCount(self,arr:list[int],count:int):
-		for i in range(len(arr)):
-			if arr[i]==0:
-				count+=1
-			else:
-				break
+        dp[index][target] = (take + skip) % (10**9 + 7)
+        return dp[index][target]
 
-		return count
+	    
 s=Solution()
 print(s.perfectSum(arr = [35, 2, 8, 22], target = 0
 ))
