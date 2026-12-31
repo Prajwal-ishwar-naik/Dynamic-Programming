@@ -122,7 +122,6 @@ class Solution:
     def perfectSum(self, arr: list[int], target: int) -> int:
         dp = [[-1 for _ in range(target + 1)] for _ in range(len(arr))]
         return self.Solve(len(arr) - 1, arr, target, dp)
-
     def Solve(self, index: int, arr: list[int], target: int, dp: list[list[int]]) -> int:
         if target < 0:
             return 0
@@ -142,7 +141,7 @@ class Solution:
         dp[index][target] = (take + skip) % (10**9 + 7)
         return dp[index][target]
 
-	    
+
 s = Solution()
 print(s.perfectSum(arr=[2, 3, 5], target=5))
 
