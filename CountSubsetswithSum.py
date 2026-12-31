@@ -1,45 +1,122 @@
-'''
-Count of subsets with a given sum
+"""
+COUNT OF SUBSETS WITH A GIVEN SUM
 
-Think of this problem as a simple line of decisions: at every number in the array,
-we can either use it or leave it out. A subset is counted only when the numbers
-we choose add up exactly to the target.
+The problem asks: from the given array, how many different subsets add up exactly
+to the target?
 
-The array is sorted before checking the sum. Sorting is not really needed for the
-normal target case, but it is useful when target is 0 because all zeroes naturally
-appear together at the beginning.
+We start from the last element and move towards the first element. At every
+element, we imagine two options:
 
-When target is 0:
-There is always one subset that does nothing, namely the empty subset {}.
-Every zero in the array can be included or skipped without changing the sum.
-That means each zero doubles the number of valid subsets:
+1. TAKE the element.
+   This element becomes part of the chosen subset, so we subtract its value from
+   the remaining target.
 
-    0 zeroes  -> 1 subset
-    1 zero    -> 2 subsets
-    2 zeroes  -> 4 subsets
-    n zeroes  -> 2 ** n subsets
+2. SKIP the element.
+   This element is not part of the chosen subset, so the remaining target stays
+   unchanged.
 
-SolveCount only counts the leading zeroes after the array is sorted. If there are
-no zeroes, it returns 0 and the code turns that into the one valid empty subset.
+Example:
+arr = [2, 3, 5], target = 5
 
-When target is greater than 0:
-Solve starts at index 0 and carries the remaining target.
+At 5, we can take 5 and need 0 more:
+    [] + [5] = 5
 
-At one index, two choices are possible:
-1. Take the number and reduce the remaining target by that number.
-2. Skip the number and keep the same remaining target.
+We can also skip 5 and use 2 + 3:
+    [2, 3] = 5
 
-If the remaining target becomes 0, we have found one valid subset and return 1.
-If the target becomes negative, or we run out of array elements, that path is dead
-and returns 0.
+So the answer is 2.
 
-Memoisation stores the result for each (index, target) pair so that if the same
-state appears through different choices, Solve does not calculate it again.
+IMPORTANT CONDITION 1: target < 0
+This happens after taking too many or too-large values. A negative remaining
+target means this path can never recover to the exact target.
 
-Easy memory trick:
-"At every number: take or skip. Target 0 means success. Negative or out of
-numbers means failure. Double once for every zero when the target is 0."
-'''
+Example:
+Target starts as 3. We take 5, so the remaining target becomes -2.
+That path is impossible, and the function returns 0.
+
+IMPORTANT CONDITION 2: we reach index == 0
+At this point, only the first element arr[0] remains to be checked.
+
+Example:
+arr = [0, 0, 5], target = 5
+
+For the first element 0, it can either be taken or skipped while the rest of the
+array has already been processed. Taking or skipping 0 does not change target 5,
+so both choices lead to valid paths.
+
+The three base rules at index 0 are:
+
+A. if target == 0 and arr[0] == 0:
+   A single zero has 2 choices: include it or exclude it.
+
+   Example:
+   arr[0] = 0, target = 0
+   Valid subsets: {} and {0}
+   Count = 2
+
+B. if target == 0:
+   The remaining target is already complete, so the only extra choice here is
+   to exclude arr[0].
+
+   Example:
+   arr = [7], target = 0
+   Valid subset: {}
+   Count = 1
+
+C. if arr[0] == target:
+   We can create exactly one subset using this final element.
+
+   Example:
+   arr = [5], target = 5
+   Valid subset: {5}
+   Count = 1
+
+If none of these rules is true, arr[0] cannot help, so this path returns 0.
+
+IMPORTANT CONDITION 3: take
+We take arr[index] only when arr[index] <= target.
+
+Example:
+arr[index] = 2, target = 5
+Taking 2 is possible because 2 <= 5. The remaining target becomes 3.
+
+If arr[index] = 8 and target = 5, taking 8 would overshoot, so this branch is
+skipped completely.
+
+IMPORTANT CONDITION 4: skip
+Skipping is always allowed. We simply move from the current index to index - 1
+without changing the target.
+
+Example:
+arr[index] = 9, target = 5
+Skipping 9 is valid because 9 is not needed. We now process the remaining array
+with target still equal to 5.
+
+IMPORTANT CONDITION 5: memoization
+The pair (index, target) represents one exact subproblem.
+
+Example:
+Different take/skip decisions may reach the same state:
+
+    (index 4, target 5)
+    (index 4, target 5)
+
+Instead of solving that state twice, dp[index][target] returns the saved count.
+This avoids repeated work.
+
+FINAL ANSWER:
+For every element, the number of subsets is:
+
+    take + skip
+
+But at index 0, the special base case handles both choices for a zero.
+The result is calculated modulo 10^9 + 7 as required.
+
+EASY MEMORY TRICK:
+"Take or skip each element. Taking reduces the target. Skipping leaves it alone.
+At index 0: a single 0 gives 2 choices, target 0 gives 1 choice, and matching the
+target with arr[0] gives 1 choice."
+"""
 
 class Solution:
     def perfectSum(self, arr: list[int], target: int) -> int:
@@ -66,8 +143,7 @@ class Solution:
         return dp[index][target]
 
 	    
-s=Solution()
-print(s.perfectSum(arr = [35, 2, 8, 22], target = 0
-))
+s = Solution()
+print(s.perfectSum(arr=[2, 3, 5], target=5))
 
   
