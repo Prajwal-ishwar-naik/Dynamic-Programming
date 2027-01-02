@@ -37,7 +37,6 @@ class Solution:
                 self.solve(root.right.left, memo)
                 + self.solve(root.right.right, memo)
             )
-
         # Option 2: skip the current node. Then both direct children are
         # available and their best answers are added independently.
         skip = self.solve(root.left, memo) + self.solve(root.right, memo)
